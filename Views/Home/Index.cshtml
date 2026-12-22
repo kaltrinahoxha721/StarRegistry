@@ -1,8 +1,236 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
+﻿@{ ViewData["Title"] = "StarRegistry"; }
+<style>
+  :root{--bg:#050507;--card:#0c0d12;--line:#e8b94844;--gold:#e8b948;--mut:#a3a3ad}
+  body{min-height:100vh;color:#f7f5ef;background:radial-gradient(900px 420px at 75% 0%,#e8b9481a,transparent 60%),var(--bg);font-family:system-ui,-apple-system,sans-serif}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .shell{max-width:980px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:20px}
+  .step-pill{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:.35rem .85rem;font-size:.82rem}
+  .step-pill.on{background:#e8b94822;border-color:var(--gold);color:var(--gold);font-weight:600}
+  .btn-gold{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:.55rem 1.4rem;font-weight:600}
+  .btn-gold:hover,.btn-gold.fill{background:var(--gold);color:#09090b}
+  .form-control,.form-select{background:#07080d;border:1px solid #ffffff22;color:#fff;border-radius:12px}
+  .form-control:focus,.form-select:focus{background:#090b12;border-color:var(--gold);color:#fff;box-shadow:none}
+  .pack{cursor:pointer;transition:.2s}.pack.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .sky-stage{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:470px;background:radial-gradient(circle at 50% 42%,#1b213b 0%,#0b0d18 58%,#040509 100%)}
+  #starNameOnly{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;padding:.38rem 1.35rem;border-radius:999px;background:#070911e8;border:1px solid var(--gold);color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;pointer-events:none}
+  .map-cert{position:relative;z-index:3;max-width:460px;margin:0 auto 18px;padding:14px 18px;border-radius:18px;background:#070911eb;border:1px solid #e8b94888;backdrop-filter:blur(8px);text-align:center;cursor:pointer}
+  .cert{border:1.5px solid var(--gold);border-radius:24px;padding:2.2rem;background:radial-gradient(circle at 80% 15%,#e8b9481f,transparent 45%),#090a10}
+  @@media print{.no-print{display:none!important}body{background:#090a10!important}}
+</style>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container shell py-4">
+  <div id="gate" class="panel p-4 p-md-5 mt-2">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6">
+        <div class="small text-uppercase mb-2" style="color:var(--gold);letter-spacing:.2em">✦ StarRegistry</div>
+        <h1 class="serif display-5 mb-2">Katër hapa deri te ylli yt</h1>
+        <p class="mb-0" style="color:var(--mut)">Regjistrimi zgjat vetëm disa minuta.</p>
+      </div>
+      <form id="loginForm" class="col-md-6 d-grid gap-3">
+        <input id="whoIn" class="form-control" placeholder="Emri yt (opsionale)">
+        <input id="mailIn" type="email" class="form-control" placeholder="email@shembull.com" required>
+        <button class="btn-gold fill">Dhuro një Yll</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="d-none">
+    <div class="panel p-3 px-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-2 no-print">
+      <div class="d-flex flex-wrap gap-1" id="steps">
+        <button class="step-pill on" data-s="1">01 · Paketa</button>
+        <button class="step-pill" data-s="2">02 · Formulari</button>
+        <button class="step-pill" data-s="3">03 · Certifikata</button>
+        <button class="step-pill" data-s="4">04 · Harta</button>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <small style="color:var(--mut)" id="whoLbl"></small>
+        <button id="outBtn" class="btn btn-sm btn-outline-light rounded-pill">Dil</button>
+      </div>
+    </div>
+
+    <!-- HAPI 01 / 04 -->
+    <section id="s1" class="no-print">
+      <div class="small text-uppercase mb-1" style="color:var(--gold);letter-spacing:.2em">Hapi 01 / 04</div>
+      <h2 class="serif mb-3">Zgjidh Pakon</h2>
+      <div class="row g-3 mb-4" id="packs">
+        <div class="col-md-4"><div class="panel p-4 pack on h-100" data-p="Digjitale"><div class="serif fs-3" style="color:var(--gold)">I</div><h5 class="serif">Digjitale</h5><small style="color:var(--mut)">Certifikatë e menjëhershme dhe hartë online.</small></div></div>
+        <div class="col-md-4"><div class="panel p-4 pack h-100" data-p="Standarde"><div class="serif fs-3" style="color:var(--gold)">II</div><h5 class="serif">Standarde</h5><small style="color:var(--mut)">Regjistrim i plotë me dedikim dhe koordinata.</small></div></div>
+        <div class="col-md-4"><div class="panel p-4 pack h-100" data-p="Platinum"><div class="serif fs-3" style="color:var(--gold)">III</div><h5 class="serif">Platinum</h5><small style="color:var(--mut)">Edicion koleksioni me pamje premium.</small></div></div>
+      </div>
+      <button id="next1" class="btn-gold fill">Vazhdo te Hapi 02</button>
+    </section>
+
+    <!-- HAPI 02 / 04 -->
+    <section id="s2" class="d-none no-print">
+      <div class="small text-uppercase mb-1" style="color:var(--gold);letter-spacing:.2em">Hapi 02 / 04</div>
+      <h2 class="serif mb-3">Plotëso Formularin</h2>
+      <form id="starForm" class="panel p-4 row g-3">
+        <div class="col-md-6"><label class="form-label small" style="color:var(--mut)">Emri i personit *</label><input id="sPerson" class="form-control" placeholder="p.sh. Kaltrina" required></div>
+        <div class="col-md-6"><label class="form-label small" style="color:var(--mut)">Emri i yllit *</label><input id="sName" class="form-control" placeholder="p.sh. Astra" required></div>
+        <div class="col-md-4"><label class="form-label small" style="color:var(--mut)">Yllësia *</label><input id="sConst" class="form-control" placeholder="p.sh. Lyra" required></div>
+        <div class="col-md-4"><label class="form-label small" style="color:var(--mut)">Datë e veçantë</label><input id="sDate" type="date" class="form-control"></div>
+        <div class="col-md-4"><label class="form-label small" style="color:var(--mut)">Ngjyra</label><input id="sColor" type="color" class="form-control form-control-color w-100" value="#f5c96b"></div>
+        <div class="col-md-4"><label class="form-label small" style="color:var(--mut)">Stili</label><select id="sStyle" class="form-select"><option>✦</option><option>★</option><option>❖</option></select></div>
+        <div class="col-md-8"><label class="form-label small" style="color:var(--mut)">Mesazhi personal</label><input id="sNote" class="form-control" placeholder="Ky yll mban emrin tënd..."></div>
+        <div class="col-12"><button class="btn-gold fill">Gjenero Certifikatën (Hapi 03)</button></div>
+      </form>
+    </section>
+
+    <!-- HAPI 03 / 04 -->
+    <section id="s3" class="d-none">
+      <div class="small text-uppercase mb-1 no-print" style="color:var(--gold);letter-spacing:.2em">Hapi 03 / 04</div>
+      <h2 class="serif mb-3 no-print">Merr Certifikatën</h2>
+      <div class="cert text-center mb-3">
+        <div class="small text-uppercase" style="color:var(--gold);letter-spacing:.26em">Certifikatë e Regjistrimit · <span id="cPack">Digjitale</span></div>
+        <h3 id="cStar" class="serif display-5 my-2" style="color:var(--gold)"></h3>
+        <div class="small mb-2" style="color:var(--mut)">Për: <strong class="text-white" id="cWho"></strong> · Yllësia: <strong class="text-white" id="cConst"></strong> · Data: <strong class="text-white" id="cDate"></strong></div>
+        <p id="cNote" class="serif fst-italic mb-3"></p>
+        <div class="small" style="color:var(--gold)" id="cCoords"></div>
+      </div>
+      <div class="d-flex gap-2 no-print">
+        <button onclick="window.print()" class="btn-gold fill">Ruaj / Printo PDF</button>
+        <button id="next3" class="btn-gold">Shiko Yllin në Hartë (Hapi 04)</button>
+      </div>
+    </section>
+
+    <!-- HAPI 04 / 04 -->
+    <section id="s4" class="d-none no-print">
+      <div class="d-flex justify-content-between align-items-end mb-3">
+        <div>
+          <div class="small text-uppercase mb-1" style="color:var(--gold);letter-spacing:.2em">Hapi 04 / 04</div>
+          <h2 class="serif mb-0">Shiko Yllin Tënd</h2>
+        </div>
+        <small style="color:var(--mut)">Kliko yjet</small>
+      </div>
+      <div class="sky-stage mb-3">
+        <div id="starNameOnly" class="d-none"></div>
+        <svg id="map" viewBox="0 0 900 320" class="w-100 d-block"></svg>
+        <div id="mapCert" class="map-cert" onclick="window.__pick(active)">
+          <div class="small text-uppercase" style="color:var(--gold);letter-spacing:.24em">Certifikatë · <span id="mcPack">Digjitale</span></div>
+          <div id="mcPerson" class="serif fs-3" style="color:#fff"></div>
+          <div id="mcMeta" class="small" style="color:var(--mut)"></div>
+          <div id="mcNote" class="serif fst-italic small mt-1" style="color:#e9e4d4"></div>
+          <div id="mcCode" class="small mt-1" style="color:var(--gold)"></div>
+        </div>
+      </div>
+      <div id="grid" class="row g-3"></div>
+    </section>
+  </div>
 </div>
+
+<script>
+(()=>{
+  const $=id=>document.getElementById(id), AT=String.fromCharCode(64);
+  const DEF=[{person:"Vega",name:"Vega",c:"Lyra",pack:"Digjitale",date:"2026-12-22",color:"#f5c96b",style:"✦",note:"Ylli më i ndritshëm në Lyra."}];
+  let mail="",who="",pack="Digjitale",stars=[],active=0;
+  const key=()=>"sr4_"+mail.toLowerCase();
+  const save=()=>{try{localStorage.setItem(key(),JSON.stringify({who,pack,stars}))}catch(_){}};
+  const code=i=>"YLL"+String(900000+(i+1)*137).slice(-6);
+  const personOf=s=>s.person||s.name||who;
+
+  const goStep=n=>{
+    [1,2,3,4].forEach(i=>$("s"+i).classList.toggle("d-none",i!==n));
+    document.querySelectorAll(".step-pill").forEach(b=>b.classList.toggle("on",+b.dataset.s===n));
+    if(n===3)fillCert(active);
+    if(n===4)drawMap();
+  };
+
+  const fillCert=i=>{
+    const s=stars[i]||DEF[0];
+    $("cPack").textContent=s.pack||pack; $("cStar").textContent=s.name; $("cWho").textContent=personOf(s);
+    $("cConst").textContent=s.c; $("cDate").textContent=s.date||"Sot";
+    $("cNote").textContent=s.note||"Ky yll mban emrin tënd.";
+    $("cCoords").textContent=`${code(i)} · RA ${14+(i*3)%10}h ${(12+i*19)%60}m`;
+  };
+
+  const fillMapCert=i=>{
+    const s=stars[i]||DEF[0];
+    $("mcPack").textContent=s.pack||pack;
+    $("mcPerson").textContent=personOf(s);
+    $("mcMeta").textContent=`Ylli: ${s.name} · ${s.c} · ${s.date||"Sot"}`;
+    $("mcNote").textContent=`“${s.note||"Ky yll mban emrin tënd."}”`;
+    $("mcCode").textContent=`${code(i)} · Kliko për certifikatën e plotë`;
+  };
+
+  const drawMap=()=>{
+    const s=stars[active]||DEF[0], cx=450, cy=162;
+    const dust=Array.from({length:95},(_,k)=>{
+      const x=(k*97)%900, y=(k*53)%310, r=(k%3===0)?1.6:.8, o=(.25+(k%5)*.14).toFixed(2);
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${o}"/>`;
+    }).join("");
+    const neighbors=[{x:220,y:92},{x:680,y:102},{x:295,y:230},{x:615,y:235}];
+    const lines=`<polyline points="220,92 ${cx},${cy} 680,102" fill="none" stroke="#ffffff26" stroke-width="1"/>
+      <polyline points="295,230 ${cx},${cy} 615,235" fill="none" stroke="#ffffff1c" stroke-width="1"/>
+      <line x1="${cx}" y1="${cy}" x2="${cx}" y2="318" stroke="#e8b948" stroke-width="2" stroke-dasharray="6 7"/>
+      <circle cx="${cx}" cy="${cy}" r="88" fill="none" stroke="#e8b94866" stroke-width="1.4"/>
+      <circle cx="${cx}" cy="${cy}" r="38" fill="none" stroke="#e8b948aa" stroke-width="1.2"/>
+      <line x1="${cx-74}" y1="${cy}" x2="${cx-22}" y2="${cy}" stroke="#e8b948" stroke-width="1.6"/>
+      <line x1="${cx+22}" y1="${cy}" x2="${cx+74}" y2="${cy}" stroke="#e8b948" stroke-width="1.6"/>
+      <line x1="${cx}" y1="${cy-74}" x2="${cx}" y2="${cy-22}" stroke="#e8b948" stroke-width="1.6"/>`;
+    const glow=`<defs><radialGradient id="sg"><stop offset="0%" stop-color="#fff"/><stop offset="28%" stop-color="${s.color}"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+      <circle cx="${cx}" cy="${cy}" r="62" fill="url(#sg)" opacity=".85" style="cursor:pointer" onclick="window.__focus(${active})"/>
+      <circle cx="${cx}" cy="${cy}" r="9" fill="#fff" style="cursor:pointer" onclick="window.__focus(${active})"/>`;
+    const nbSvg=neighbors.map(o=>`<circle cx="${o.x}" cy="${o.y}" r="3" fill="#cfd6f0" opacity=".75"/>`).join("");
+    const userDots=stars.map((st,i)=>{
+      if(i===active)return"";
+      const a=i*1.9+.6, x=cx+Math.cos(a)*165, y=cy+Math.sin(a)*68;
+      return `<circle cx="${x}" cy="${y}" r="7" fill="${st.color}" stroke="#fff" style="cursor:pointer" onclick="window.__focus(${i})"/>`;
+    }).join("");
+    $("map").innerHTML=dust+lines+nbSvg+userDots+glow;
+    fillMapCert(active);
+
+    $("grid").innerHTML=stars.map((st,i)=>`
+      <div class="col-md-4">
+        <div class="panel p-3 h-100 d-flex flex-column justify-content-between ${i===active?"pack on":""}">
+          <div style="cursor:pointer" onclick="window.__focus(${i})">
+            <div class="serif fs-5" style="color:${st.color}">${st.style} ${personOf(st)}</div>
+            <small style="color:var(--mut)">${st.name} · ${st.c}</small>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button type="button" class="btn btn-sm btn-outline-warning rounded-pill" onclick="window.__pick(${i})">Certifikata</button>
+            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill" onclick="window.__del(${i})">Fshi</button>
+          </div>
+        </div>
+      </div>`).join("");
+  };
+
+  window.__focus=i=>{
+    active=i;
+    const tag=$("starNameOnly");
+    tag.textContent=personOf(stars[i]||DEF[0]);
+    tag.classList.remove("d-none");
+    drawMap();
+  };
+  window.__pick=i=>{active=i;fillCert(i);goStep(3)};
+  window.__del=i=>{
+    stars.splice(i,1);
+    if(!stars.length)stars=DEF.map(x=>({...x}));
+    active=Math.min(active,stars.length-1);
+    $("starNameOnly").classList.add("d-none");
+    save(); drawMap();
+  };
+
+  $("loginForm").onsubmit=e=>{
+    e.preventDefault(); mail=$("mailIn").value.trim();
+    const raw=(()=>{try{return JSON.parse(localStorage.getItem(key()))}catch(_){return null}})();
+    stars=raw?.stars||DEF.map(x=>({...x})); pack=raw?.pack||"Digjitale";
+    who=$("whoIn").value.trim()||raw?.who||(mail.includes(AT)?mail.split(AT)[0]:mail);
+    save(); $("whoLbl").textContent=who; $("gate").classList.add("d-none"); $("app").classList.remove("d-none"); goStep(1);
+  };
+
+  document.querySelectorAll(".step-pill").forEach(b=>b.onclick=()=>goStep(+b.dataset.s));
+  document.querySelectorAll(".pack").forEach(p=>p.onclick=()=>{document.querySelectorAll(".pack").forEach(x=>x.classList.remove("on"));p.classList.add("on");pack=p.dataset.p;save()});
+  $("next1").onclick=()=>goStep(2);
+
+  $("starForm").onsubmit=e=>{
+    e.preventDefault();
+    const person=$("sPerson").value.trim()||who;
+    stars.push({person,name:$("sName").value.trim(),c:$("sConst").value.trim(),date:$("sDate").value,color:$("sColor").value,style:$("sStyle").value,note:$("sNote").value.trim(),pack});
+    active=stars.length-1; save(); e.target.reset(); goStep(3);
+  };
+
+  $("next3").onclick=()=>goStep(4);
+  $("outBtn").onclick=()=>{$("app").classList.add("d-none");$("gate").classList.remove("d-none")};
+})();
+</script>
